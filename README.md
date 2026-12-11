@@ -24,17 +24,78 @@ In timing diagram Q0 is changing as soon as the negative edge of clock pulse is 
 
 **Procedure**
 
-/* write all the steps invloved */
+1. Open Quartus Prime and create a new project for the 4-Bit Ripple Counter.
+2. Create a new Verilog HDL file and enter the Verilog program.
+3. Save the file with a suitable name.
+4. Compile the program and check for errors.
+5. Create a testbench and apply clock pulses to test the counter.
+6. Run the simulation and observe the output waveforms.
+7. Verify the output sequence from 0000 to 1111.
+
 
 **PROGRAM**
 
-/* Program for 4 Bit Ripple Counter and verify its truth table in quartus using Verilog programming.
+Program for 4 Bit Ripple Counter and verify its truth table in quartus using Verilog programming.
 
- Developed by: RegisterNumber:
-*/
+ Developed by:Lakshmi pavithra M
+ 
+ RegisterNumber:212225220055
+ ```
+ module exp12(q, clk, reset);
+
+output [3:0] q;
+input clk, reset;
+
+T_FF tff0(q[0], clk, reset);
+T_FF tff1(q[1], q[0], reset);
+T_FF tff2(q[2], q[1], reset);
+T_FF tff3(q[3], q[2], reset);
+
+endmodule
+
+
+module T_FF(q, clk, reset);
+
+output q;
+input clk, reset;
+
+wire d;
+
+D_FF dff0(q, d, clk, reset);
+
+not n1(d, q);
+
+endmodule
+
+
+module D_FF(q, d, clk, reset);
+
+output q;
+input d, clk, reset;
+
+reg q;
+
+always @(negedge clk or posedge reset)
+begin
+   if (reset)
+       q = 1'b0;
+   else
+       q = d;
+end
+
+endmodule
+```
 
 **RTL LOGIC FOR 4 Bit Ripple Counter**
 
+<img width="1767" height="407" alt="image" src="https://github.com/user-attachments/assets/f031f503-3f00-4f47-b7d5-b44a809feffe" />
+
+
 **TIMING DIGRAMS FOR 4 Bit Ripple Counter**
 
-**RESULTS**
+<img width="1437" height="721" alt="image" src="https://github.com/user-attachments/assets/c2c60b90-8f85-48c2-ac16-5f3b72da8bc8" />
+
+
+**RESULT**
+
+The 4-bit Ripple Counter was successfully designed and its counting operation was verified.
